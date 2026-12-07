@@ -43,7 +43,7 @@ BI Matrix (Excel)   ──┘   │ (table, view, cube, metric…)  │
 | `backends/<tool>/`  | IR → 타깃 포맷 생성기                                    |
 | `transpiler/`       | 방언 수식 분류·공통 집계 컴파일·Unresolved 경고 리포트 (Phase 3) |
 | `cli/`              | `slg` (Semantic Layer Generator) 바이너리             |
-| `mcp/`              | IR 조회·NL2SQL 연동 MCP 표면 (후기 Phase)                 |
+| `mcp/`              | IR → sql-mcp 등록 JSON emit(`uni_semantic_mcp`; role_playing/snowflake_path/unresolved strip) |
 
 지금은 경로만 계약한다. 빈 stub 폴더는 만들지 않는다.
 
@@ -85,7 +85,7 @@ BI Matrix (Excel)   ──┘   │ (table, view, cube, metric…)  │
 - CLI 이름: `slg` (Semantic Layer Generator). Rust 바이너리. 예: `slg convert --from pbip --to lookml`.
 - 스택: Rust(`clap` · `serde` 등) + IR JSON Schema. Python 스포크는 서브프로세스/사이드카로 IR만 교환.
 - Schema Diff는 **CLI만** (`slg` 하위 명령). 별도 GUI는 두지 않는다.
-- Phase 4에서 IR → dbt Semantic Layer YAML · Cube.js · `sql-mcp`/MCP emit을 둔다. MCP는 여러 BI 큐브/조인을 단일 IR 스키마로 조회하게 한다.
+- Phase 4에서 IR → dbt Semantic Layer YAML · Cube.js · `sql-mcp`/MCP emit을 둔다. MCP는 여러 BI 큐브/조인을 단일 IR 스키마로 조회하게 한다. 구현: `mcp/` `emit_sql_mcp_documents` → sql-mcp `/api/meta` 등록 후 MCP 툴 조회(서버는 sql-mcp; 이 저장소는 emit만).
 
 ### 5.1 sql-mcp emit 어댑터 (role_playing)
 

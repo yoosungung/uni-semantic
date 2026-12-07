@@ -7,6 +7,7 @@
 ```bash
 cargo test
 cargo test -p slg
+cargo test -p uni_semantic_mcp
 cargo run -p slg -- convert --from pbip --to lookml frontends/powerbi/fixtures/orders_customer.bim.json
 cargo run -p slg -- schema-diff frontends/powerbi/fixtures/orders_customer.bim.json frontends/looker/fixtures/orders_customer.lkml
 cargo test -p sql_parity
@@ -15,5 +16,6 @@ cargo test -p frontend_bi_matrix
 cargo test -p frontend_sap_bo
 cd ir && npm install && npm test
 ```
+
 
 
