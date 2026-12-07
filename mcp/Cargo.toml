@@ -1,0 +1,10 @@
+[package]
+name = "uni_semantic_mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "IR → sql-mcp document emit (strip IR-only fields)"
+
+[dependencies]
+serde_json = { workspace = true }
+thiserror = { workspace = true }
